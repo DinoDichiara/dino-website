@@ -1,0 +1,28 @@
+{
+  "name": "dino-website",
+  "version": "1.0.0",
+  "description": "Sitio personal de Dino Dichiara",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "check": "tsc",
+    "db:local": "wrangler d1 migrations apply dino-website --local",
+    "db:remote": "wrangler d1 migrations apply dino-website --remote"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.174.0"
+  },
+  "dependencies": {
+    "@fontsource/josefin-sans": "^5.3.1",
+    "@fontsource/jost": "^5.3.1",
+    "@fontsource/yellowtail": "^5.3.1",
+    "hono": "^5.0.3"
+  },
+  "private": true
+}

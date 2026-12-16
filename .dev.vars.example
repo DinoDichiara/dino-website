@@ -1,0 +1,6 @@
+# Copia este archivo como .dev.vars SOLO para desarrollo local.
+# Permite entrar a /admin sin Zero Trust en tu computadora. Nunca lo pongas en producción.
+DEV_ADMIN_BYPASS=true
+# Secretos (en producción se cargan con: npx wrangler secret put NOMBRE)
+TURNSTILE_SECRET=
+HASH_SALT=cambia-esto-por-un-texto-largo-y-aleatorio
