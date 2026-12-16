@@ -14,6 +14,13 @@ Corre completo en Cloudflare: Workers (sitio y API), D1 (base de datos), R2 (fot
 
 Para marcar una sección como terminada se cambia `built: true` en `src/types.ts` cuando su página exista.
 
+### Idiomas (español e inglés)
+- El sitio elige el idioma del dispositivo del visitante (español si lo prefiere; cualquier otro idioma ve inglés).
+- El selector **ES / EN** del menú cambia el idioma y lo recuerda (cookie `lang`). También sirve `?lang=es` o `?lang=en` en cualquier dirección.
+- Los textos fijos están en `src/i18n.ts`. Lo que escribes en el panel (portada, álbumes, fotos) tiene campos opcionales en inglés; si quedan vacíos se muestra el texto en español.
+- Los correos se envían en el idioma del visitante; los suscriptores guardan su idioma para los avisos.
+- El panel `/admin` sigue en español.
+
 ### Cómo funciona una descarga
 1. El visitante pide la foto con su correo (y opcionalmente se suscribe a los avisos).
 2. El Worker valida el correo, revisa los límites anti-abuso y envía un zip con la **original** y la versión **9:16** para fondo de pantalla.

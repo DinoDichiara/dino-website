@@ -5,6 +5,7 @@ import { pub } from './routes/public';
 import { admin } from './routes/admin';
 import { adminPage } from './views/admin';
 import { notFoundPage, messagePage } from './views/pages';
+import { pickLang, t } from './i18n';
 
 const app = new Hono<AppEnv>();
 
@@ -45,10 +46,20 @@ app.use('*', async (c, next) => {
   await next();
 });
 
+// Idioma: ?lang= (y se recuerda en una cookie), cookie, o el idioma del dispositivo
+app.use('*', async (c, next) => {
+  const q = c.req.query('lang');
+  const lang = pickLang(q, c.req.header('cookie'), c.req.header('accept-language'));
+  c.set('lang', lang);
+  await next();
+  if (q === lang) c.res.headers.append('set-cookie', `lang=${lang}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`);
+  c.res.headers.append('vary', 'Accept-Language, Cookie');
+});
+
 // Zona de administración: Zero Trust + verificación del token en el propio Worker
 const guard = async (c: any, next: any) => {
   const email = await verifyAccess(c.req.raw, c.env);
-  if (!email) return c.req.path.startsWith('/api/') ? c.json({ ok: false, error: 'No autorizado.' }, 403) : c.html(messagePage(c.env, 'Acceso restringido', 'Esta zona es solo para el administrador del sitio.'), 403);
+  if (!email) return c.req.path.startsWith('/api/') ? c.json({ ok: false, error: 'No autorizado.' }, 403) : c.html(messagePage(c.env, c.get('lang'), t(c.get('lang')).restrictedTitle, t(c.get('lang')).restrictedText), 403);
   c.set('adminEmail', email);
   // Protección extra contra peticiones de otros sitios (CSRF)
   if (c.req.method !== 'GET' && c.req.method !== 'HEAD') {
@@ -71,15 +82,17 @@ app.get('/robots.txt', (c) => c.text(`User-agent: *\nDisallow: /admin\nDisallow:
 app.get('/sitemap.xml', async (c) => {
   const { SECTIONS } = await import('./types');
   const albums = await c.env.DB.prepare('SELECT slug FROM albums').all<{ slug: string }>();
-  const urls = SECTIONS.map((s) => s.path).concat(albums.results.map((a) => `/fotografia/album/${a.slug}`));
-  return c.body(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${c.env.SITE_URL}${encodeURI(u)}</loc></url>`).join('')}</urlset>`, 200, { 'content-type': 'application/xml' });
+  const paths = SECTIONS.map((s) => s.path).concat(albums.results.map((a) => `/fotografia/album/${a.slug}`));
+  const urls = paths.flatMap((u) => ['es', 'en'].map((l) => `${encodeURI(u)}?lang=${l}`));
+  return c.body(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${c.env.SITE_URL}${u}</loc></url>`).join('')}</urlset>`, 200, { 'content-type': 'application/xml' });
 });
 
-app.notFound((c) => c.html(notFoundPage(c.env, c.req.path), 404));
+app.notFound((c) => c.html(notFoundPage(c.env, c.get('lang') || 'es', c.req.path), 404));
 app.onError((err, c) => {
   console.error(err);
-  if (c.req.path.startsWith('/api/')) return c.json({ ok: false, error: 'Error interno. Intenta de nuevo.' }, 500);
-  return c.html(messagePage(c.env, 'Algo salió mal', 'Hubo un error inesperado. Intenta de nuevo en unos minutos.'), 500);
+  const L = t(c.get('lang') || 'es');
+  if (c.req.path.startsWith('/api/')) return c.json({ ok: false, error: L.internal }, 500);
+  return c.html(messagePage(c.env, c.get('lang') || 'es', L.errorTitle, L.errorText), 500);
 });
 
 export default {

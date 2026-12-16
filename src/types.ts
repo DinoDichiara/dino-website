@@ -16,7 +16,8 @@ export interface Env {
   RL?: RateLimit;
 }
 
-export type AppEnv = { Bindings: Env; Variables: { adminEmail: string; nonce: string } };
+import type { Lang } from './i18n';
+export type AppEnv = { Bindings: Env; Variables: { adminEmail: string; nonce: string; lang: Lang } };
 
 export interface SectionDef { slug: string; path: string; title: string; blurb: string; icon: string; built: boolean }
 // Secciones del sitio. "built: false" muestra el cartel de "en construcción".
@@ -31,9 +32,10 @@ export const SECTIONS: SectionDef[] = [
   { slug: 'about', path: '/about', title: 'About me', blurb: 'Quién soy', icon: 'about', built: false },
 ];
 
-export interface Album { id: number; slug: string; name: string; description: string; sort: number }
+export interface Album { id: number; slug: string; name: string; description: string; name_en?: string; description_en?: string; sort: number }
 export interface Photo {
   id: number; album_id: number | null; title: string; taken_at: string; location: string; description: string;
+  title_en?: string; description_en?: string;
   preview_key: string; thumb_key: string; original_key: string; wallpaper_key: string; zip_key: string;
   zip_size: number; width: number; height: number; downloads: number; published: number; sort: number;
 }

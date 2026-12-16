@@ -2,6 +2,9 @@
   const dataEl = document.getElementById('photo-data');
   if (!dataEl) return;
   const data = JSON.parse(dataEl.textContent);
+  const T = data.t;
+  const fill = (s, v) => s.replace('{t}', v);
+  const words = (n) => (n === 1 ? T.d1 : T.dn);
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const gallery = $('gallery'), empty = $('empty'), info = $('album-info');
@@ -15,10 +18,10 @@
   const tile = (p) => {
     const meta = [p.l, p.df].filter(Boolean).map(esc).join(' · ');
     const ratio = p.w && p.h ? ` width="${p.w}" height="${p.h}"` : '';
-    return `<figure class="art" id="foto-${p.id}"><a class="frame" href="#foto-${p.id}" data-id="${p.id}" aria-label="Ver ${esc(p.t || 'fotografía')} en grande">` +
+    return `<figure class="art" id="foto-${p.id}"><a class="frame" href="#foto-${p.id}" data-id="${p.id}" aria-label="${esc(fill(T.viewLarge, p.t || T.thisPhoto))}">` +
       `<img src="${esc(p.p)}" alt="${esc(p.t)}" loading="lazy" decoding="async"${ratio}>` +
-      (p.n > data.many ? '<span class="hot">Esta imagen tiene muchas descargas</span>' : '') +
-      `</button><figcaption class="placard"><b>${esc(p.t || 'Sin título')}</b>${meta ? `<span>${meta}</span>` : ''}</figcaption></figure>`;
+      (p.n > data.many ? `<span class="hot">${esc(T.many)}</span>` : '') +
+      `</a><figcaption class="placard"><b>${esc(p.t || T.untitled)}</b>${meta ? `<span>${meta}</span>` : ''}</figcaption></figure>`;
   };
 
   // ----- Filtro por álbum sin recargar la página -----
@@ -36,7 +39,7 @@
       const on = String(ch.dataset.album || '') === String(albumId || '');
       if (on) ch.setAttribute('aria-current', 'page'); else ch.removeAttribute('aria-current');
     });
-    document.title = (album ? `${album.name} · Fotografía` : 'Fotografía') + ' · Dino Dichiara';
+    document.title = (album ? `${album.name} · ${T.photo}` : T.photo) + ' · Dino Dichiara';
     if (push) history.pushState({ albumId }, '', album ? `/fotografia/album/${encodeURIComponent(album.slug)}` : '/fotografia');
   }
   document.querySelectorAll('.albums .chip').forEach((ch) => ch.addEventListener('click', (e) => {
@@ -53,20 +56,20 @@
   // ----- Visor -----
   const lb = $('lb'), img = $('lb-img'), thumbs = $('lb-thumbs');
   function renderThumbs() {
-    thumbs.innerHTML = list.map((p, i) => `<button type="button" data-i="${i}" aria-label="${esc(p.t || 'Fotografía ' + (i + 1))}"><img src="${esc(p.th)}" alt="" loading="lazy"></button>`).join('');
+    thumbs.innerHTML = list.map((p, i) => `<button type="button" data-i="${i}" aria-label="${esc(p.t || T.photoN + ' ' + (i + 1))}"><img src="${esc(p.th)}" alt="" loading="lazy"></button>`).join('');
   }
   function show(i) {
     if (!list.length) return;
     idx = (i + list.length) % list.length;
     const p = list[idx];
     img.src = p.p;
-    img.alt = p.t || 'Fotografía';
-    $('lb-title').textContent = p.t || 'Sin título';
-    $('lb-n').textContent = p.n; $('lb-nw').textContent = p.n === 1 ? 'descarga' : 'descargas';
+    img.alt = p.t || T.photoN;
+    $('lb-title').textContent = p.t || T.untitled;
+    $('lb-n').textContent = p.n; $('lb-nw').textContent = words(p.n);
     $('lb-date').hidden = !p.df; $('lb-date').querySelector('span').textContent = p.df;
     $('lb-loc').hidden = !p.l; $('lb-loc').querySelector('span').textContent = p.l;
     $('lb-text').textContent = p.x || '';
-    $('lb-pos').textContent = `${idx + 1} de ${list.length}`;
+    $('lb-pos').textContent = `${idx + 1} ${T.of} ${list.length}`;
     thumbs.querySelectorAll('button').forEach((b, j) => {
       b.setAttribute('aria-current', String(j === idx));
       if (j === idx) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
@@ -128,14 +131,12 @@
   // ----- Descarga por correo -----
   const dl = $('dl'), form = $('dl-form'), msg = $('dl-msg'), send = $('dl-send'), sub = $('dl-sub');
   const notice = () => {
-    $('dl-notice').textContent = sub.checked
-      ? 'Te avisaré solo cuando haya publicaciones nuevas. Puedes darte de baja cuando quieras con un clic.'
-      : 'No haré spam. Tu correo solo se usa para enviarte este archivo.';
+    $('dl-notice').textContent = sub.checked ? T.subNotice : T.noSpam;
   };
   sub.addEventListener('change', notice);
   function openDl() {
     const p = list[idx];
-    $('dl-photo').textContent = p.t || 'esta fotografía';
+    $('dl-photo').textContent = p.t || T.thisPhoto;
     msg.textContent = ''; msg.className = 'msg';
     send.disabled = false;
     dl.classList.add('open');
@@ -148,34 +149,34 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = $('dl-email').value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Escribe un correo electrónico válido.'; msg.className = 'msg err'; $('dl-email').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = T.badEmail; msg.className = 'msg err'; $('dl-email').focus(); return; }
     const p = list[idx];
     const ts = form.querySelector('[name="cf-turnstile-response"]');
     send.disabled = true;
-    msg.textContent = 'Enviando…'; msg.className = 'msg';
+    msg.textContent = T.sending; msg.className = 'msg';
     try {
       const r = await fetch('/api/download', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ photoId: p.id, email, subscribe: sub.checked, website: $('dl-web').value, turnstile: ts ? ts.value : '' }),
+        body: JSON.stringify({ photoId: p.id, email, lang: data.lang, subscribe: sub.checked, website: $('dl-web').value, turnstile: ts ? ts.value : '' }),
       });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
         msg.textContent = j.message; msg.className = 'msg ok';
         if (typeof j.downloads === 'number' && j.downloads !== p.n) {
           p.n = j.downloads;
-          $('lb-n').textContent = p.n; $('lb-nw').textContent = p.n === 1 ? 'descarga' : 'descargas';
+          $('lb-n').textContent = p.n; $('lb-nw').textContent = words(p.n);
           const fig = document.getElementById(`foto-${p.id}`);
           if (fig) fig.outerHTML = tile(p);
         }
         send.disabled = false;
-        send.textContent = 'Enviado';
-        setTimeout(() => { send.textContent = 'Enviarme la foto'; }, 4000);
+        send.textContent = T.sent;
+        setTimeout(() => { send.textContent = T.send; }, 4000);
       } else {
-        msg.textContent = j.error || 'Algo salió mal. Intenta de nuevo.'; msg.className = 'msg err';
+        msg.textContent = j.error || T.error; msg.className = 'msg err';
         send.disabled = false;
       }
     } catch {
-      msg.textContent = 'Sin conexión. Revisa tu internet e intenta de nuevo.'; msg.className = 'msg err';
+      msg.textContent = T.offline; msg.className = 'msg err';
       send.disabled = false;
     }
     if (window.turnstile) try { window.turnstile.reset(); } catch {}
