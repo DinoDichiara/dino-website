@@ -67,7 +67,7 @@
     const p = S.photos.find((x) => x.id === id); if (!p) return;
     editing = p;
     $('ed-img').src = p.preview_url;
-    $('ed-t').value = p.title; $('ed-d').value = p.taken_at; $('ed-l').value = p.location; $('ed-x').value = p.description;
+    $('ed-t').value = p.title; $('ed-te').value = p.title_en || ''; $('ed-xe').value = p.description_en || ''; $('ed-d').value = p.taken_at; $('ed-l').value = p.location; $('ed-x').value = p.description;
     $('ed-a').innerHTML = albumOptions(p.album_id, true); $('ed-s').value = p.sort; $('ed-p').checked = !!p.published;
     $('ed-n').textContent = `${p.downloads} descargas · zip de ${(p.zip_size / 1048576).toFixed(1)} MB${p.zip_size > 20 * 1048576 ? ' (se envía como enlace)' : ' (se envía adjunto)'}`;
     $('edit').classList.add('open'); $('ed-t').focus();
@@ -81,6 +81,7 @@
     try {
       await api('PUT', `/photos/${editing.id}`, {
         title: $('ed-t').value, taken_at: $('ed-d').value, location: $('ed-l').value, description: $('ed-x').value,
+        title_en: $('ed-te').value, description_en: $('ed-xe').value,
         album_id: $('ed-a').value || null, sort: $('ed-s').value, published: $('ed-p').checked,
       });
       toast('Cambios guardados'); closeEdit(); load();
@@ -182,10 +183,12 @@
         <small class="muted">${bmp.width} × ${bmp.height} px · ${(f.size / 1048576).toFixed(1)} MB</small></div>
         <div><div class="fields">
           <div class="full"><label>Título</label><input type="text" class="q-title" maxlength="140" value="${esc(name)}"></div>
+          <div class="full"><label>Título en inglés (opcional)</label><input type="text" class="q-title-en" maxlength="140"></div>
           <div><label>Fecha</label><input type="date" class="q-date" value="${esc(date)}"></div>
           <div><label>Ubicación</label><input type="text" class="q-loc" maxlength="140"></div>
           <div class="full"><label>Álbum</label><select class="q-album">${albumOptions($('filter-album').value && $('filter-album').value !== 'none' ? $('filter-album').value : '', true)}</select></div>
           <div class="full"><label>Texto extra (opcional)</label><textarea class="q-text" rows="3" maxlength="3000"></textarea></div>
+          <div class="full"><label>Texto extra en inglés (opcional)</label><textarea class="q-text-en" rows="3" maxlength="3000"></textarea></div>
         </div>
         <div class="modal-actions"><button class="btn q-up" type="button">Subir foto</button><button class="btn ghost q-rm" type="button">Quitar</button></div>
         <div class="bar"><i></i></div><p class="msg q-msg"></p></div>`;
@@ -217,7 +220,7 @@
       const fd = new FormData();
       fd.append('meta', JSON.stringify({
         title: el.querySelector('.q-title').value, taken_at: el.querySelector('.q-date').value, location: el.querySelector('.q-loc').value,
-        description: el.querySelector('.q-text').value, album_id: el.querySelector('.q-album').value || null, width: bmp.width, height: bmp.height, published: true,
+        description: el.querySelector('.q-text').value, title_en: el.querySelector('.q-title-en').value, description_en: el.querySelector('.q-text-en').value, album_id: el.querySelector('.q-album').value || null, width: bmp.width, height: bmp.height, published: true,
       }));
       fd.append('original', new File([buf], `original.${ext}`, { type: f.type }));
       fd.append('wallpaper', new File([wall], 'wallpaper.jpg', { type: 'image/jpeg' }));
@@ -251,13 +254,13 @@
       <div class="acts"><button class="btn ghost small" data-edit="${a.id}" type="button">Editar</button><button class="btn danger small" data-del="${a.id}" type="button">Borrar</button></div></div>`).join('')
       : '<p class="empty">Aún no hay álbumes.</p>';
   }
-  function resetAlbum() { $('al-id').value = ''; $('al-name').value = ''; $('al-slug').value = ''; $('al-desc').value = ''; $('al-sort').value = 0; $('album-form-title').textContent = 'Nuevo álbum'; }
+  function resetAlbum() { $('al-id').value = ''; $('al-name').value = ''; $('al-slug').value = ''; $('al-desc').value = ''; $('al-name-en').value = ''; $('al-desc-en').value = ''; $('al-sort').value = 0; $('album-form-title').textContent = 'Nuevo álbum'; }
   $('al-new').addEventListener('click', resetAlbum);
   $('alist').addEventListener('click', async (e) => {
     const ed = e.target.closest('[data-edit]'), del = e.target.closest('[data-del]');
     if (ed) {
       const a = S.albums.find((x) => x.id === Number(ed.dataset.edit));
-      $('al-id').value = a.id; $('al-name').value = a.name; $('al-slug').value = a.slug; $('al-desc').value = a.description; $('al-sort').value = a.sort;
+      $('al-id').value = a.id; $('al-name').value = a.name; $('al-slug').value = a.slug; $('al-desc').value = a.description; $('al-name-en').value = a.name_en || ''; $('al-desc-en').value = a.description_en || ''; $('al-sort').value = a.sort;
       $('album-form-title').textContent = 'Editar álbum'; $('al-name').focus();
     }
     if (del && confirm('¿Borrar este álbum? Las fotos no se borran, quedan sin álbum.')) {
@@ -267,7 +270,7 @@
   $('album-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const id = $('al-id').value;
-    const body = { name: $('al-name').value, slug: $('al-slug').value, description: $('al-desc').value, sort: $('al-sort').value };
+    const body = { name: $('al-name').value, slug: $('al-slug').value, description: $('al-desc').value, name_en: $('al-name-en').value, description_en: $('al-desc-en').value, sort: $('al-sort').value };
     try { await api(id ? 'PUT' : 'POST', id ? `/albums/${id}` : '/albums', body); toast('Álbum guardado'); resetAlbum(); load(); } catch (err) { toast(err.message, true); }
   });
 
@@ -275,13 +278,14 @@
   function fillForms() {
     const s = S.settings;
     $('h-title').value = s.home_title || ''; $('h-text').value = s.home_text || '';
+    $('h-title-en').value = s.home_title_en || ''; $('h-text-en').value = s.home_text_en || '';
     $('s-ip').value = s.limit_ip_hour; $('s-email').value = s.limit_email_day; $('s-global').value = s.limit_global_day; $('s-many').value = s.many_downloads;
   }
   const saveSettings = async (e) => {
     e.preventDefault();
     try {
       await api('PUT', '/settings', {
-        home_title: $('h-title').value, home_text: $('h-text').value, limit_ip_hour: $('s-ip').value,
+        home_title: $('h-title').value, home_text: $('h-text').value, home_title_en: $('h-title-en').value, home_text_en: $('h-text-en').value, limit_ip_hour: $('s-ip').value,
         limit_email_day: $('s-email').value, limit_global_day: $('s-global').value, many_downloads: $('s-many').value,
       });
       toast('Guardado'); load();
@@ -314,7 +318,7 @@
     let after = '', sent = 0, failed = 0;
     try {
       do {
-        const r = await api('POST', '/notify', { title: $('n-title').value, section: $('n-section').value, path: $('n-path').value, after });
+        const r = await api('POST', '/notify', { title: $('n-title').value, title_en: $('n-title-en').value, section: $('n-section').value, path: $('n-path').value, after });
         sent += r.sent; failed += r.failed; after = r.next;
         msg.textContent = `Enviados: ${sent}${failed ? ` · fallidos: ${failed}` : ''}…`;
       } while (after);

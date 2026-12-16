@@ -10,7 +10,7 @@ export function adminPage(email: string) {
 <meta name="robots" content="noindex, nofollow">
 <title>Panel · Dino Dichiara</title>
 <link rel="icon" href="/static/icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/static/css/site.css?v=1">
+<link rel="stylesheet" href="/static/css/site.css?v=2">
 <link rel="stylesheet" href="/static/css/admin.css?v=1">
 </head>
 <body class="adm">
@@ -49,6 +49,8 @@ export function adminPage(email: string) {
         <label for="al-name">Nombre</label><input type="text" id="al-name" maxlength="80" required>
         <label for="al-slug">Dirección (opcional)</label><input type="text" id="al-slug" maxlength="80" placeholder="se crea sola a partir del nombre">
         <label for="al-desc">Qué significa este álbum</label><textarea id="al-desc" rows="5" maxlength="2000"></textarea>
+        <label for="al-name-en">Nombre en inglés (opcional)</label><input type="text" id="al-name-en" maxlength="80">
+        <label for="al-desc-en">Qué significa, en inglés (opcional)</label><textarea id="al-desc-en" rows="4" maxlength="2000"></textarea>
         <label for="al-sort">Orden (número menor va primero)</label><input type="number" id="al-sort" value="0">
         <div class="modal-actions"><button class="btn" type="submit">Guardar álbum</button><button class="btn ghost" type="button" id="al-new">Limpiar</button></div>
       </form>
@@ -61,6 +63,9 @@ export function adminPage(email: string) {
       <h2>Portada</h2>
       <label for="h-title">Título grande</label><input type="text" id="h-title" maxlength="120">
       <label for="h-text">Texto de bienvenida</label><textarea id="h-text" rows="4" maxlength="600"></textarea>
+      <label for="h-title-en">Título grande en inglés</label><input type="text" id="h-title-en" maxlength="120">
+      <label for="h-text-en">Texto de bienvenida en inglés</label><textarea id="h-text-en" rows="4" maxlength="600"></textarea>
+      <p class="muted">Lo que dejes vacío en inglés se muestra en español a los visitantes en inglés.</p>
       <div class="modal-actions"><button class="btn" type="submit">Guardar portada</button></div>
     </form>
   </section>
@@ -71,7 +76,8 @@ export function adminPage(email: string) {
         <h2>Avisar a suscriptores</h2>
         <p class="muted">Envía un correo a todas las personas suscritas cuando publiques algo nuevo.</p>
         <label for="n-title">Qué publicaste</label><input type="text" id="n-title" maxlength="140" placeholder="Nuevo álbum: Atardeceres">
-        <label for="n-section">Sección</label><select id="n-section"><option>Fotografía</option><option>Videos</option><option>Educación</option><option>Blog</option><option>Proyectos tech</option><option>Cars</option></select>
+        <label for="n-title-en">Lo mismo en inglés (para suscriptores en inglés)</label><input type="text" id="n-title-en" maxlength="140" placeholder="New album: Sunsets">
+        <label for="n-section">Sección</label><select id="n-section"><option value="fotografia">Fotografía</option><option value="videos">Videos</option><option value="educacion">Educación</option><option value="blog">Blog</option><option value="proyectos">Proyectos tech</option><option value="cars">Cars</option></select>
         <label for="n-path">Ruta en el sitio</label><input type="text" id="n-path" value="/fotografia" maxlength="200">
         <div class="modal-actions"><button class="btn" type="submit" id="n-send">Enviar aviso</button></div>
         <p class="msg" id="n-msg" role="status"></p>
@@ -104,6 +110,8 @@ export function adminPage(email: string) {
         <label for="ed-l">Ubicación</label><input type="text" id="ed-l" maxlength="140">
         <label for="ed-a">Álbum</label><select id="ed-a"></select>
         <label for="ed-x">Texto extra</label><textarea id="ed-x" rows="4" maxlength="3000"></textarea>
+        <label for="ed-te">Título en inglés (opcional)</label><input type="text" id="ed-te" maxlength="140">
+        <label for="ed-xe">Texto extra en inglés (opcional)</label><textarea id="ed-xe" rows="3" maxlength="3000"></textarea>
         <label for="ed-s">Orden (número menor va primero)</label><input type="number" id="ed-s">
         <label class="check"><input type="checkbox" id="ed-p"> Publicada (visible en el sitio)</label>
         <p class="muted" id="ed-n"></p>
@@ -119,7 +127,7 @@ export function adminPage(email: string) {
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/static/vendor/fflate.js"></script>
-<script src="/static/js/admin.js?v=1"></script>
+<script src="/static/js/admin.js?v=2"></script>
 </body>
 </html>`;
 }

@@ -1,47 +1,60 @@
 import { SECTIONS, type Env } from '../types';
 import { esc } from '../lib/util';
+import { LANGS, SECTION_TEXT, t, type Lang } from '../i18n';
 import { icons, starburst } from './icons';
 
 export const boomerang = `<svg class="boomerang" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 14C30 2 50 2 60 9s30 7 58-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
 
-export function layout(env: Env, o: { title: string; current?: string; body: string; desc?: string; scripts?: string[]; path?: string }) {
+export const sectionTitle = (slug: string, lang: Lang) => SECTION_TEXT[slug]?.[lang].title ?? slug;
+
+export function layout(env: Env, lang: Lang, o: { title: string; current?: string; body: string; desc?: string; scripts?: string[]; path?: string }) {
+  const L = t(lang);
   const nav = SECTIONS.map((s) =>
-    `<a href="${s.path}"${o.current === s.slug ? ' aria-current="page"' : ''}>${icons[s.icon]}<span>${esc(s.title)}</span></a>`).join('');
+    `<a href="${s.path}"${o.current === s.slug ? ' aria-current="page"' : ''}>${icons[s.icon]}<span>${esc(sectionTitle(s.slug, lang))}</span></a>`).join('');
   const fullTitle = o.title ? `${o.title} · ${env.SITE_NAME}` : env.SITE_NAME;
-  const desc = o.desc || 'Sitio personal de Dino Dichiara: fotografía, videos, educación, blog, proyectos tech y autos.';
-  const canonical = env.SITE_URL + (o.path ?? '/');
+  const desc = o.desc || L.siteDesc;
+  const path = o.path ?? '/';
+  const canonical = `${env.SITE_URL}${path}?lang=${lang}`;
+  const alternates = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${esc(`${env.SITE_URL}${path}?lang=${l}`)}">`).join('\n')
+    + `\n<link rel="alternate" hreflang="x-default" href="${esc(env.SITE_URL + path)}">`;
+  // Selector de idioma: enlaces normales (funcionan sin JavaScript); el servidor guarda la elección en una cookie
+  const switcher = `<div class="lang" role="group" aria-label="${esc(L.langLabel)}">${LANGS.map((l) =>
+    `<a href="${esc(path)}?lang=${l}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ` title="${esc(L.langSwitch)}" aria-label="${esc(L.langSwitch)}"`}>${l.toUpperCase()}</a>`).join('')}</div>`;
   return `<!doctype html>
-<html lang="es" class="no-js">
+<html lang="${lang}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}">
+${alternates}
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_US'}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta name="theme-color" content="#190F06">
 <link rel="icon" href="/static/icons/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/static/fonts/josefin-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/css/site.css?v=1">
+<link rel="stylesheet" href="/static/css/site.css?v=2">
 </head>
 <body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
+<a class="skip" href="#contenido">${esc(L.skip)}</a>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Dino Dichiara, ir al inicio">${starburst()}<span>Dino Dichiara</span></a>
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">${icons.menu}<span>Menú</span></button>
-    <nav class="nav" id="nav" aria-label="Secciones">${nav}</nav>
+    <a class="logo" href="/" aria-label="${esc(L.homeLabel)}">${starburst()}<span>Dino Dichiara</span></a>
+    <nav class="nav" id="nav" aria-label="${esc(L.sections)}">${nav}</nav>
+    ${switcher}
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">${icons.menu}<span>${esc(L.menu)}</span></button>
   </div>
 </header>
 <main id="contenido">${o.body}</main>
 <footer>
   <div class="wrap">
     <a class="logo" href="/">${starburst()}<span>Dino Dichiara</span></a>
-    <nav aria-label="Pie de página">${SECTIONS.map((s) => `<a href="${s.path}">${esc(s.title)}</a>`).join('')}</nav>
+    <nav aria-label="${esc(L.footerNav)}">${SECTIONS.map((s) => `<a href="${s.path}">${esc(sectionTitle(s.slug, lang))}</a>`).join('')}</nav>
     <small>© ${new Date().getUTCFullYear()} Dino Dichiara</small>
   </div>
 </footer>
