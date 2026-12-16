@@ -10,7 +10,7 @@
     { "pattern": "www.dinodichiara.com", "custom_domain": true }
   ],
   "d1_databases": [
-    { "binding": "DB", "database_name": "dino-website", "database_id": "REEMPLAZAR_CON_ID_DE_D1", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "dino-website", "database_id": "ce700f7f-54ab-429c-9111-51ecf4ab40b6", "migrations_dir": "migrations" }
   ],
   "r2_buckets": [
     { "binding": "MEDIA", "bucket_name": "dino-website-media" }
@@ -23,8 +23,8 @@
     "SITE_NAME": "Dino Dichiara",
     "MAIL_FROM": "fotos@dinodichiara.com",
     "ADMIN_EMAIL": "dichiaradino951@gmail.com",
-    "ACCESS_TEAM_DOMAIN": "REEMPLAZAR.cloudflareaccess.com",
-    "ACCESS_AUD": "REEMPLAZAR_CON_AUD_DE_ZERO_TRUST",
+    "ACCESS_TEAM_DOMAIN": "dichiaradino951.cloudflareaccess.com",
+    "ACCESS_AUD": "c6f84edcd571cc58b8e12a52c720e2b3ba6c7fd6432019464c893a3d0c2033ca",
     "TURNSTILE_SITE_KEY": ""
   },
   "ratelimits": [
