@@ -43,8 +43,8 @@ img{max-width:100%;display:block}
 .top{position:sticky;top:0;z-index:30;background:rgba(25,15,6,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--c2)}
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream);font:400 27px var(--script);white-space:nowrap;padding-top:4px}
-.logo .burst{width:34px;height:34px;color:var(--accent);transition:transform .6s}
-.logo:hover .burst{transform:rotate(90deg)}
+.logo .mark{width:34px;height:34px;color:var(--gold);transition:transform .5s}
+.logo:hover .mark{transform:rotate(-10deg)}
 .nav{display:flex;gap:2px;margin-left:auto}
 .nav a{display:flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:500;font-size:15.5px;white-space:nowrap;transition:background .2s,color .2s}
 .nav a .ico{width:20px;height:20px}
@@ -208,7 +208,7 @@ footer small{color:var(--taupe);font-size:14px}
 @media(max-width:480px){
   .top .wrap{gap:10px}
   .logo{font-size:23px;gap:8px}
-  .logo .burst{width:28px;height:28px}
+  .logo .mark{width:28px;height:28px}
   .lang a{min-width:34px;min-height:36px;padding:0 7px;font-size:13px}
   .menu-btn{padding:0 12px}
   .menu-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

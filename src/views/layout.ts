@@ -1,7 +1,8 @@
 import { SECTIONS, type Env } from '../types';
 import { esc } from '../lib/util';
 import { LANGS, SECTION_TEXT, t, type Lang } from '../i18n';
-import { icons, starburst } from './icons';
+import { icons } from './icons';
+import { brandBadge } from './brand';
 
 export const boomerang = `<svg class="boomerang" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 14C30 2 50 2 60 9s30 7 58-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
 
@@ -40,13 +41,13 @@ ${alternates}
 <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=2">
 <link rel="preload" href="/static/fonts/josefin-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/css/site.css?v=3">
+<link rel="stylesheet" href="/static/css/site.css?v=4">
 </head>
 <body>
 <a class="skip" href="#contenido">${esc(L.skip)}</a>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="${esc(L.homeLabel)}">${starburst()}<span>Dino Dichiara</span></a>
+    <a class="logo" href="/" aria-label="${esc(L.homeLabel)}">${brandBadge('mark')}<span>Dino Dichiara</span></a>
     <nav class="nav" id="nav" aria-label="${esc(L.sections)}">${nav}</nav>
     ${switcher}
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">${icons.menu}<span>${esc(L.menu)}</span></button>
@@ -55,7 +56,7 @@ ${alternates}
 <main id="contenido">${o.body}</main>
 <footer>
   <div class="wrap">
-    <a class="logo" href="/">${starburst()}<span>Dino Dichiara</span></a>
+    <a class="logo" href="/">${brandBadge('mark')}<span>Dino Dichiara</span></a>
     <nav aria-label="${esc(L.footerNav)}">${SECTIONS.map((s) => `<a href="${s.path}">${esc(sectionTitle(s.slug, lang))}</a>`).join('')}</nav>
     <small>© ${new Date().getUTCFullYear()} Dino Dichiara</small>
   </div>
