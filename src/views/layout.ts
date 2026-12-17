@@ -1,4 +1,4 @@
-import { SECTIONS, type Env } from '../types';
+import { VISIBLE_SECTIONS, type Env } from '../types';
 import { esc } from '../lib/util';
 import { LANGS, SECTION_TEXT, t, type Lang } from '../i18n';
 import { icons } from './icons';
@@ -10,7 +10,7 @@ export const sectionTitle = (slug: string, lang: Lang) => SECTION_TEXT[slug]?.[l
 
 export function layout(env: Env, lang: Lang, o: { title: string; current?: string; body: string; desc?: string; scripts?: string[]; path?: string }) {
   const L = t(lang);
-  const nav = SECTIONS.map((s) =>
+  const nav = VISIBLE_SECTIONS.map((s) =>
     `<a href="${s.path}"${o.current === s.slug ? ' aria-current="page"' : ''}>${icons[s.icon]}<span>${esc(sectionTitle(s.slug, lang))}</span></a>`).join('');
   const fullTitle = o.title ? `${o.title} · ${env.SITE_NAME}` : env.SITE_NAME;
   const desc = o.desc || L.siteDesc;
@@ -57,7 +57,7 @@ ${alternates}
 <footer>
   <div class="wrap">
     <a class="logo" href="/">${brandBadge('mark')}<span>Dino Dichiara</span></a>
-    <nav aria-label="${esc(L.footerNav)}">${SECTIONS.map((s) => `<a href="${s.path}">${esc(sectionTitle(s.slug, lang))}</a>`).join('')}</nav>
+    <nav aria-label="${esc(L.footerNav)}">${VISIBLE_SECTIONS.map((s) => `<a href="${s.path}">${esc(sectionTitle(s.slug, lang))}</a>`).join('')}</nav>
     <small>© ${new Date().getUTCFullYear()} Dino Dichiara</small>
   </div>
 </footer>

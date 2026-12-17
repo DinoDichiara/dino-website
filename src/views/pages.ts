@@ -1,4 +1,4 @@
-import { SECTIONS, type Album, type Env, type Photo, type SectionDef } from '../types';
+import { VISIBLE_SECTIONS, type Album, type Env, type Photo, type SectionDef } from '../types';
 import { esc } from '../lib/util';
 import { fill, fmtDateL, pick, SECTION_TEXT, t, type Lang } from '../i18n';
 import { icons, starburst } from './icons';
@@ -9,7 +9,7 @@ export const mediaUrl = (key: string) => `/media/${key.split('/').map(encodeURIC
 
 export function homePage(env: Env, lang: Lang, s: Record<string, string>, latest: Photo[]) {
   const L = t(lang);
-  const tiles = SECTIONS.filter((x) => x.slug !== 'home').map((x) =>
+  const tiles = VISIBLE_SECTIONS.filter((x) => x.slug !== 'home').map((x) =>
     `<a class="tile" href="${x.path}">${icons[x.icon]}${x.built ? '' : `<em class="soon">${esc(L.soon)}</em>`}<b>${esc(sectionTitle(x.slug, lang))}</b><span>${esc(SECTION_TEXT[x.slug]?.[lang].blurb ?? '')}</span>${brandBadge('tile-badge')}</a>`).join('');
   const strip = latest.length ? `<section class="band tight"><div class="wrap">
     <div class="sec-head"><h2>${esc(L.latestPhotos)}</h2><a href="/fotografia">${esc(L.seeAll)}</a></div>
