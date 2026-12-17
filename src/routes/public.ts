@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import type { Album, AppEnv, Photo } from '../types';
-import { SECTIONS } from '../types';
+import { VISIBLE_SECTIONS } from '../types';
 import { clampStr, clientIp, esc, getSettings, hashWithSalt, normalizeEmail, randomToken, toInt } from '../lib/util';
 import { sendPhotoMail } from '../lib/mail';
 import { isLang, pick, t } from '../i18n';
@@ -40,7 +40,7 @@ pub.get('/fotografia/album/:slug', (c) => gallery(c, c.req.param('slug').slice(0
 pub.get('/about', (c) => c.html(aboutPage(c.env, c.get('lang'))));
 
 // Secciones aún no terminadas: cartel de "en construcción" para la ruta y todo lo que cuelgue de ella
-for (const s of SECTIONS.filter((x) => !x.built)) {
+for (const s of VISIBLE_SECTIONS.filter((x) => !x.built)) {
   const h = (c: any) => c.html(constructionPage(c.env, c.get('lang'), s, s.path));
   pub.get(s.path, h);
   pub.get(`${s.path}/*`, h);

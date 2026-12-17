@@ -9,7 +9,8 @@ Corre completo en Cloudflare: Workers (sitio y API), D1 (base de datos), R2 (fot
 | --- | --- |
 | `/` | Home |
 | `/fotografia` y `/fotografia/album/<álbum>` | Galería tipo museo, visor con flechas, descarga por correo |
-| `/videos`, `/educacion`, `/blog`, `/proyectos-tech`, `/cars`, `/about` | Cartel de "en construcción" |
+| `/videos`, `/educacion`, `/blog` | Cartel de "en construcción" |
+| `/proyectos-tech`, `/cars` | Ocultas por ahora (404). Se reactivan quitando `hidden: true` en `src/types.ts` |
 | `/admin` | Panel (solo Dino, vía Zero Trust) |
 
 Para marcar una sección como terminada se cambia `built: true` en `src/types.ts` cuando su página exista.

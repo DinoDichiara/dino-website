@@ -80,9 +80,9 @@ app.route('/', pub);
 
 app.get('/robots.txt', (c) => c.text(`User-agent: *\nDisallow: /admin\nDisallow: /api/\nDisallow: /d/\nDisallow: /baja/\nSitemap: ${c.env.SITE_URL}/sitemap.xml\n`));
 app.get('/sitemap.xml', async (c) => {
-  const { SECTIONS } = await import('./types');
+  const { VISIBLE_SECTIONS } = await import('./types');
   const albums = await c.env.DB.prepare('SELECT slug FROM albums').all<{ slug: string }>();
-  const paths = SECTIONS.map((s) => s.path).concat(albums.results.map((a) => `/fotografia/album/${a.slug}`));
+  const paths = VISIBLE_SECTIONS.map((s) => s.path).concat(albums.results.map((a) => `/fotografia/album/${a.slug}`));
   const urls = paths.flatMap((u) => ['es', 'en'].map((l) => `${encodeURI(u)}?lang=${l}`));
   return c.body(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${c.env.SITE_URL}${u}</loc></url>`).join('')}</urlset>`, 200, { 'content-type': 'application/xml' });
 });
