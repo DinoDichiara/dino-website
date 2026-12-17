@@ -27,6 +27,16 @@ export function homePage(env: Env, lang: Lang, s: Record<string, string>, latest
   return layout(env, lang, { title: '', current: 'home', body, path: '/' });
 }
 
+// Texto de Dino, tal cual (igual en español e inglés, no se traduce)
+export const ABOUT_SUBTITLE = 'Fiummmba, samba barmaba, suculini, Sergio Rodriguez, Fuimmba. GERMAN GARMENDIA… Bueno che… Basta!';
+
+export function aboutPage(env: Env, lang: Lang) {
+  const title = sectionTitle('about', lang);
+  const body = `<section class="wrap page-head about-head"><h1>${esc(title)}</h1>${boomerang}
+    <h2 class="subtitle">${esc(ABOUT_SUBTITLE)}</h2></section>`;
+  return layout(env, lang, { title, current: 'about', body, path: '/about' });
+}
+
 export function constructionPage(env: Env, lang: Lang, sec: SectionDef | null, path: string) {
   const L = t(lang);
   const title = sec ? sectionTitle(sec.slug, lang) : L.page;
