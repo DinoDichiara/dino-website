@@ -41,7 +41,7 @@ ${alternates}
 <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=2">
 <link rel="preload" href="/static/fonts/josefin-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/css/site.css?v=4">
+<link rel="stylesheet" href="/static/css/site.css?v=5">
 </head>
 <body>
 <a class="skip" href="#contenido">${esc(L.skip)}</a>

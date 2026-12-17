@@ -1,5 +1,6 @@
 import { esc } from '../lib/util';
-import { icons, starburst } from './icons';
+import { icons } from './icons';
+import { brandBadge } from './brand';
 
 export function adminPage(email: string) {
   return `<!doctype html>
@@ -9,13 +10,14 @@ export function adminPage(email: string) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Panel · Dino Dichiara</title>
-<link rel="icon" href="/static/icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/static/css/site.css?v=2">
+<link rel="icon" href="/static/icons/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/static/icons/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="/static/css/site.css?v=5">
 <link rel="stylesheet" href="/static/css/admin.css?v=1">
 </head>
 <body class="adm">
 <header class="top"><div class="wrap">
-  <a class="logo" href="/admin">${starburst()}<span>Panel de Dino</span></a>
+  <a class="logo" href="/admin">${brandBadge('mark')}<span>Panel de Dino</span></a>
   <span class="who">${esc(email)}</span>
   <a class="btn ghost small" href="/" target="_blank" rel="noopener">Ver sitio</a>
 </div></header>

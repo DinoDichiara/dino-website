@@ -1,7 +1,7 @@
 import { VISIBLE_SECTIONS, type Album, type Env, type Photo, type SectionDef } from '../types';
 import { esc } from '../lib/util';
 import { fill, fmtDateL, pick, SECTION_TEXT, t, type Lang } from '../i18n';
-import { icons, starburst } from './icons';
+import { icons } from './icons';
 import { brandBadge, brandWings } from './brand';
 import { boomerang, jsonData, layout, sectionTitle } from './layout';
 
@@ -40,7 +40,7 @@ export function aboutPage(env: Env, lang: Lang) {
 export function constructionPage(env: Env, lang: Lang, sec: SectionDef | null, path: string) {
   const L = t(lang);
   const title = sec ? sectionTitle(sec.slug, lang) : L.page;
-  const body = `<section class="construct"><div class="wrap"><div class="sign">${starburst()}
+  const body = `<section class="construct"><div class="wrap"><div class="sign">${brandBadge('burst')}
     <div class="stripes"></div>${icons.wrench}
     <h1>${esc(title)} ${esc(L.underConstruction)}</h1>
     <p>${esc(L.constructionText)}</p>
@@ -51,14 +51,14 @@ export function constructionPage(env: Env, lang: Lang, sec: SectionDef | null, p
 
 export function notFoundPage(env: Env, lang: Lang, path: string) {
   const L = t(lang);
-  const body = `<section class="construct"><div class="wrap"><div class="sign">${starburst()}
+  const body = `<section class="construct"><div class="wrap"><div class="sign">${brandBadge('burst')}
     <h1>${esc(L.notFoundTitle)}</h1><p>${esc(L.notFoundText)}</p>
     <a class="btn" href="/">${esc(L.backHome)}</a></div></div></section>`;
   return layout(env, lang, { title: L.notFoundShort, body, path });
 }
 
 export function messagePage(env: Env, lang: Lang, title: string, text: string) {
-  const body = `<section class="construct"><div class="wrap"><div class="sign">${starburst()}
+  const body = `<section class="construct"><div class="wrap"><div class="sign">${brandBadge('burst')}
     <h1>${esc(title)}</h1><p>${esc(text)}</p><a class="btn" href="/">${esc(t(lang).backHome)}</a></div></div></section>`;
   return layout(env, lang, { title, body, path: '/' });
 }
