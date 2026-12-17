@@ -4,7 +4,7 @@ import { SECTIONS } from '../types';
 import { clampStr, clientIp, esc, getSettings, hashWithSalt, normalizeEmail, randomToken, toInt } from '../lib/util';
 import { sendPhotoMail } from '../lib/mail';
 import { isLang, pick, t } from '../i18n';
-import { constructionPage, homePage, messagePage, photoPage, toPublic } from '../views/pages';
+import { aboutPage, constructionPage, homePage, messagePage, photoPage, toPublic } from '../views/pages';
 
 export const pub = new Hono<AppEnv>();
 
@@ -36,6 +36,8 @@ async function gallery(c: any, albumSlug: string | null) {
 }
 pub.get('/fotografia', (c) => gallery(c, null));
 pub.get('/fotografia/album/:slug', (c) => gallery(c, c.req.param('slug').slice(0, 100)));
+
+pub.get('/about', (c) => c.html(aboutPage(c.env, c.get('lang'))));
 
 // Secciones aún no terminadas: cartel de "en construcción" para la ruta y todo lo que cuelgue de ella
 for (const s of SECTIONS.filter((x) => !x.built)) {

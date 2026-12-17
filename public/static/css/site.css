@@ -79,6 +79,7 @@ img{max-width:100%;display:block}
 .chip[aria-pressed=true],.chip[aria-current=page]{background:var(--taupe);border-color:var(--taupe);color:var(--c5)}
 .page-head{padding-block:clamp(34px,5vw,64px) clamp(20px,3vw,34px);position:relative}
 .page-head p{max-width:42em;font-size:19px;color:var(--muted);margin-top:14px}
+.page-head .subtitle{max-width:32em;margin-top:18px;font-size:clamp(20px,2.4vw,28px);line-height:1.35;color:var(--muted);font-weight:400}
 .page-head .burst{position:absolute;right:var(--gut);top:30px;width:clamp(60px,9vw,110px);height:auto;color:var(--c2)}
 .boomerang{display:block;width:120px;height:18px;color:var(--taupe);margin:18px 0 0}
 

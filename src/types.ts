@@ -29,7 +29,7 @@ export const SECTIONS: SectionDef[] = [
   { slug: 'blog', path: '/blog', title: 'Blog', blurb: 'Lo que escribo', icon: 'blog', built: false },
   { slug: 'proyectos', path: '/proyectos-tech', title: 'Proyectos tech', blurb: 'Lo que construyo', icon: 'proyectos', built: false },
   { slug: 'cars', path: '/cars', title: 'Cars', blurb: 'Mi pasión por los autos', icon: 'cars', built: false },
-  { slug: 'about', path: '/about', title: 'About me', blurb: 'Quién soy', icon: 'about', built: false },
+  { slug: 'about', path: '/about', title: 'About me', blurb: 'Quién soy', icon: 'about', built: true },
 ];
 
 export interface Album { id: number; slug: string; name: string; description: string; name_en?: string; description_en?: string; sort: number }
