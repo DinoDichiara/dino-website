@@ -35,10 +35,12 @@ ${alternates}
 <meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_US'}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta name="theme-color" content="#190F06">
-<link rel="icon" href="/static/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/icons/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/static/icons/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=2">
 <link rel="preload" href="/static/fonts/josefin-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/css/site.css?v=2">
+<link rel="stylesheet" href="/static/css/site.css?v=3">
 </head>
 <body>
 <a class="skip" href="#contenido">${esc(L.skip)}</a>

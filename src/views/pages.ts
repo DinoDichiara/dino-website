@@ -2,6 +2,7 @@ import { SECTIONS, type Album, type Env, type Photo, type SectionDef } from '../
 import { esc } from '../lib/util';
 import { fill, fmtDateL, pick, SECTION_TEXT, t, type Lang } from '../i18n';
 import { icons, starburst } from './icons';
+import { brandBadge, brandWings } from './brand';
 import { boomerang, jsonData, layout, sectionTitle } from './layout';
 
 export const mediaUrl = (key: string) => `/media/${key.split('/').map(encodeURIComponent).join('/')}`;
@@ -9,7 +10,7 @@ export const mediaUrl = (key: string) => `/media/${key.split('/').map(encodeURIC
 export function homePage(env: Env, lang: Lang, s: Record<string, string>, latest: Photo[]) {
   const L = t(lang);
   const tiles = SECTIONS.filter((x) => x.slug !== 'home').map((x) =>
-    `<a class="tile" href="${x.path}">${icons[x.icon]}${x.built ? '' : `<em class="soon">${esc(L.soon)}</em>`}<b>${esc(sectionTitle(x.slug, lang))}</b><span>${esc(SECTION_TEXT[x.slug]?.[lang].blurb ?? '')}</span></a>`).join('');
+    `<a class="tile" href="${x.path}">${icons[x.icon]}${x.built ? '' : `<em class="soon">${esc(L.soon)}</em>`}<b>${esc(sectionTitle(x.slug, lang))}</b><span>${esc(SECTION_TEXT[x.slug]?.[lang].blurb ?? '')}</span>${brandBadge('tile-badge')}</a>`).join('');
   const strip = latest.length ? `<section class="band tight"><div class="wrap">
     <div class="sec-head"><h2>${esc(L.latestPhotos)}</h2><a href="/fotografia">${esc(L.seeAll)}</a></div>
     <div class="strip">${latest.map((p) => { const ti = pick(lang, p.title, p.title_en); return `<a href="/fotografia#foto-${p.id}" aria-label="${esc(ti || L.photo)}"><img src="${mediaUrl(p.thumb_key)}" alt="${esc(ti)}" loading="lazy" width="300" height="300"></a>`; }).join('')}</div>
@@ -17,6 +18,7 @@ export function homePage(env: Env, lang: Lang, s: Record<string, string>, latest
   const title = lang === 'en' ? (s.home_title_en || L.homeTitle) : (s.home_title || L.homeTitle);
   const text = lang === 'en' ? (s.home_text_en || L.homeText) : (s.home_text || '');
   const body = `<section class="hero"><div class="wrap">
+    ${brandWings('hero-brand', esc(env.SITE_NAME))}
     <div><h1>${esc(title)}</h1>${boomerang}<p>${esc(text)}</p>
       <div class="actions"><a class="btn" href="/fotografia">${icons.fotografia} ${esc(L.seePhotos)}</a><a class="btn ghost" href="/about">${esc(L.aboutMe)}</a></div></div>
   </div></section>

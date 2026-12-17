@@ -4,7 +4,7 @@ import { esc } from './util';
 
 const wrap = (env: Env, lang: Lang, body: string, footer = '') => `<!doctype html><html lang="${lang}"><body style="margin:0;background:#190F06;padding:24px;font-family:Helvetica,Arial,sans-serif;color:#EDE4D8">
 <div style="max-width:560px;margin:0 auto;background:#231C16;border-radius:14px;padding:28px">
-<p style="font-size:22px;margin:0 0 16px;color:#EDE4D8">${esc(env.SITE_NAME)}</p>${body}
+<div style="text-align:center;padding:6px 0 22px;margin:0 0 22px;border-bottom:1px solid #302C28"><img src="${esc(env.SITE_URL)}/static/brand/logo-email.png" width="240" height="77" alt="${esc(env.SITE_NAME)}" style="display:block;margin:0 auto 12px;border:0;outline:none;width:240px;height:auto"><p style="font-size:13px;letter-spacing:5px;text-transform:uppercase;margin:0;color:#EBC77E">${esc(env.SITE_NAME)}</p></div>${body}
 <p style="font-size:12px;color:#796D63;margin-top:28px">${footer}</p></div></body></html>`;
 
 const button = (href: string, text: string) =>
